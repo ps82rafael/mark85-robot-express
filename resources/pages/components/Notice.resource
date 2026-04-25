@@ -1,0 +1,21 @@
+*** Settings ***
+Documentation        Açoes e elementos do Componentes de notificaçoes
+
+Library    Browser
+
+
+
+*** Keywords ***
+
+
+
+Notice should be
+    [Arguments]    ${expected_text}
+
+    ${element}    Set Variable    css=.notice p
+
+    Wait For Elements State    ${element}
+    ...    visible    5
+
+    Get Text       ${element}   equal    ${expected_text}
+
